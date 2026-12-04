@@ -1,5 +1,5 @@
 # Weather API App
-
+import os
 import sys
 import requests
 from PyQt5.QtWidgets import QApplication, QWidget, QLabel, QLineEdit, QPushButton, QVBoxLayout
@@ -77,7 +77,10 @@ class WeatherApp(QWidget):
 
     def get_weather(self):
 
-        api_key = "ab5bb4a7c615ff8d58b06c161ba61a47"
+        api_key = os.environ.get("OPENWEATHER_API_KEY")
+        if not api_key:
+            print("Set the OPENWEATHER_API_KEY environment variable first.")
+            exit(1)
         city = self.city_input.text()
         url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}"
 
